@@ -9,3 +9,4 @@ out
 # Raw recordings stay local; the copy used by the video lives in public/
 episodes/**/*.wav
 episodes/**/*.mp3
+frames.txt

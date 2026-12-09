@@ -1,5 +1,8 @@
 name: Render video
 
+# Renders a composition in 8 parallel parts (video only) plus one audio job,
+# then joins everything into a single MP4 artifact.
+
 on:
   workflow_dispatch:
     inputs:
@@ -8,34 +11,101 @@ on:
         required: true
         default: "Ep01-PyramidStones"
 
+env:
+  COMP: ${{ inputs.composition }}
+  PARTS: 8
+
 jobs:
-  render:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    outputs:
+      frames: ${{ steps.frames.outputs.frames }}
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-
-      - name: Install system libraries for headless Chrome
+      - uses: ./.github/actions/chrome-deps
+      - run: npm ci
+      - id: frames
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 \
-            libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 \
-            libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          node scripts/get-frames.mjs "$COMP"
+          echo "frames=$(cat frames.txt)" >> "$GITHUB_OUTPUT"
 
-      - name: Install dependencies
-        run: npm ci
+  video:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: true
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: ./.github/actions/chrome-deps
+      - run: npm ci
+      - name: Render part ${{ matrix.part }}
+        run: |
+          TOTAL=${{ needs.plan.outputs.frames }}
+          SIZE=$(( (TOTAL + PARTS - 1) / PARTS ))
+          START=$(( ${{ matrix.part }} * SIZE ))
+          END=$(( START + SIZE - 1 ))
+          if [ "$END" -ge "$TOTAL" ]; then END=$(( TOTAL - 1 )); fi
+          echo "Part ${{ matrix.part }}: frames $START-$END of $TOTAL"
+          npx remotion render "$COMP" "out/part-${{ matrix.part }}.mp4" \
+            --frames="$START-$END" --muted --codec=h264 --log=info
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: out/part-${{ matrix.part }}.mp4
+          retention-days: 1
 
-      - name: Render
-        run: npx remotion render "${{ inputs.composition }}" "out/${{ inputs.composition }}.mp4"
+  audio:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: ./.github/actions/chrome-deps
+      - run: npm ci
+      - name: Render full soundtrack
+        run: npx remotion render "$COMP" out/audio.wav --codec=wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio
+          path: out/audio.wav
+          retention-days: 1
 
-      - name: Upload MP4
-        uses: actions/upload-artifact@v4
+  combine:
+    needs: [video, audio]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          merge-multiple: true
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Join parts and add audio
+        run: |
+          ls -la parts
+          : > list.txt
+          for i in $(seq 0 $((PARTS - 1))); do echo "file 'parts/part-$i.mp4'" >> list.txt; done
+          ffmpeg -hide_banner -f concat -safe 0 -i list.txt -c copy video.mp4
+          ffmpeg -hide_banner -i video.mp4 -i parts/audio.wav \
+            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart \
+            "$COMP.mp4"
+          ffprobe -hide_banner "$COMP.mp4"
+      - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.composition }}
-          path: out/${{ inputs.composition }}.mp4
+          path: ${{ inputs.composition }}.mp4
           retention-days: 14

@@ -24,7 +24,7 @@ npm run dev
 
 ## Render (on GitHub, not locally)
 
-GitHub → **Actions** → **Render video** → **Run workflow** → enter the composition ID
+GitHub → **Actions** → **Render video** → **Run workflow** → enter the composition ID. It renders in 8 parallel parts plus an audio job, then joins them
 (e.g. `Ep01-PyramidStones`). When it finishes, download the MP4 from the run's **Artifacts**.
 
 ## New episode workflow
