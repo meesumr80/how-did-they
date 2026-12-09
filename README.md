@@ -1,54 +1,34 @@
-# Remotion video
+# How Did They? — Remotion videos
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Faceless 2D documentaries about real historical engineering problems.
 
-Welcome to your Remotion project!
+## Structure
 
-## Commands
+| Path | What |
+|---|---|
+| `src/theme.ts` | Palette, fonts, video size |
+| `src/components/ui.tsx` | Design system: EvidenceBadge, SourceTag, SourceCard, QuestionCard, ChapterTitle, SplitCompare, TimelineBar, ForceGauge, Captions… |
+| `src/components/art.tsx` | Flat 2D illustrations (worker character, pyramid, sledge, boat, …) |
+| `src/components/MapReveal.tsx` | Schematic animated map |
+| `src/lib/timeline.tsx` | `Scene` / `Beat` helpers that time visuals to SRT cues |
+| `src/episodes/epNN/` | One folder per episode: captions (from SRT), scenes, assembly |
+| `episodes/NN-*/` | Scripts (`voiceover.txt`) and production notes |
+| `public/epNN/` | Voiceover audio used by the video |
 
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
-```
-
-**Start Preview**
+## Preview
 
 ```console
+npm i
 npm run dev
 ```
 
-**Render video**
+## Render (on GitHub, not locally)
 
-```console
-npx remotion render
-```
+GitHub → **Actions** → **Render video** → **Run workflow** → enter the composition ID
+(e.g. `Ep01-PyramidStones`). When it finishes, download the MP4 from the run's **Artifacts**.
 
-**Upgrade Remotion**
+## New episode workflow
 
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+1. Write `episodes/NN-topic/voiceover.txt` and record it.
+2. Put the audio in `public/epNN/voiceover.wav` and the SRT next to the script.
+3. Generate `src/episodes/epNN/captions.ts` from the SRT, then build scenes with `Scene`/`Beat` on cue numbers.

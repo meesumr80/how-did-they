@@ -1,0 +1,716 @@
+1
+00:00:00,192 --> 00:00:02,812
+2.3 million blocks of stone.
+
+2
+00:00:03,552 --> 00:00:05,052
+many of them heavier than a car.
+
+3
+00:00:05,856 --> 00:00:10,316
+no iron tools,
+no pulleys as we know them, and no wheels.
+
+4
+00:00:11,136 --> 00:00:14,089
+And yet, around 4.5,000 years ago,
+
+5
+00:00:14,169 --> 00:00:19,356
+the Egyptians stacked them
+146 meters into the sky.
+
+6
+00:00:20,544 --> 00:00:22,444
+So how did they actually move them?
+
+7
+00:00:23,232 --> 00:00:25,132
+You've probably heard the popular answers.
+
+8
+00:00:25,632 --> 00:00:29,632
+Armies of slaves whipped into
+dragging stones across the desert.
+
+9
+00:00:30,240 --> 00:00:34,620
+or if you've spent enough time online,
+something that wasn't human at all.
+
+10
+00:00:35,808 --> 00:00:38,348
+the real answer is more
+interesting than either.
+
+11
+00:00:38,976 --> 00:00:40,800
+It's hidden in a tomb painting.
+
+12
+00:00:41,280 --> 00:00:46,752
+a 4.5,000 year old logbook and a tray
+of wet sand in a modern physics lab.
+
+13
+00:00:47,712 --> 00:00:49,344
+Let's take it one problem at a time.
+
+14
+00:00:50,304 --> 00:00:55,324
+This is Giza, on the West Bank
+of the Nile, around 2560 BC.
+
+15
+00:00:56,256 --> 00:01:01,036
+The Pharaoh is Kufu, and his tomb is meant
+to be the largest building on Earth.
+
+16
+00:01:02,208 --> 00:01:03,936
+Most of the stone didn't travel far.
+
+17
+00:01:04,416 --> 00:01:05,952
+The core blocks were limestone.
+
+18
+00:01:06,432 --> 00:01:09,012
+cut from quarries on
+the Giza Plateau itself,
+
+19
+00:01:09,012 --> 00:01:11,372
+often just a few hundred
+meters from the building site.
+
+20
+00:01:12,384 --> 00:01:16,784
+The fine white limestone for the outer
+casing came from Tura across the river.
+
+21
+00:01:17,568 --> 00:01:20,928
+and the granite for the King's
+burial chamber came from S1,
+
+22
+00:01:21,427 --> 00:01:23,628
+more than 800 kilometers to the south.
+
+23
+00:01:24,288 --> 00:01:27,548
+Some of those granite beams
+are estimated to weigh over 50 tons.
+
+24
+00:01:28,608 --> 00:01:30,048
+and the people doing the moving?
+
+25
+00:01:30,720 --> 00:01:34,959
+Archaeologists have excavated the town
+where they lived, with bakeries
+
+26
+00:01:35,014 --> 00:01:38,660
+and huge quantities of cattle and sheep
+bones from the meat they were fed.
+
+27
+00:01:39,456 --> 00:01:43,916
+nearby, they found the workers' own tombs,
+built in the shadow of the pyramid.
+
+28
+00:01:44,832 --> 00:01:46,032
+These weren't slaves.
+
+29
+00:01:46,232 --> 00:01:48,792
+They were organized
+crews of skilled workers
+
+30
+00:01:48,792 --> 00:01:52,092
+and rotating laborers
+housed and fed by the state.
+
+31
+00:01:52,992 --> 00:01:55,452
+Now, you might think the
+hardest part was the weight.
+
+32
+00:01:56,160 --> 00:01:58,780
+a typical block weight
+around two and a half tons,
+
+33
+00:01:58,780 --> 00:02:00,620
+about as much as two family cars.
+
+34
+00:02:01,248 --> 00:02:03,608
+but weight on its own
+isn't really the problem.
+
+35
+00:02:04,320 --> 00:02:07,820
+Put that same block on ice and a
+handful of people could slide it.
+
+36
+00:02:08,832 --> 00:02:10,132
+real enemy is friction.
+
+37
+00:02:10,944 --> 00:02:13,244
+and an Egypt friction met sand.
+
+38
+00:02:14,208 --> 00:02:19,708
+Drag a heavy sledge across dry desert
+sand and something frustrating happens.
+
+39
+00:02:19,708 --> 00:02:21,648
+The runners sink in.
+
+40
+00:02:21,648 --> 00:02:24,359
+Sand piles up in front
+of them like a small wall
+
+41
+00:02:24,416 --> 00:02:27,708
+and the sledge has to plow
+through it with every pull.
+
+42
+00:02:28,608 --> 00:02:30,048
+And then there's the second problem.
+
+43
+00:02:30,528 --> 00:02:35,196
+clock. If the Great Pyramid really
+took about 20 years to build,
+
+44
+00:02:35,256 --> 00:02:36,876
+as ancient sources suggest,
+
+45
+00:02:36,876 --> 00:02:40,876
+then the crews had to set a block
+in place roughly every two minutes,
+
+46
+00:02:40,876 --> 00:02:43,676
+through every daylight
+hour for two decades.
+
+47
+00:02:44,352 --> 00:02:48,252
+So the real question isn't how
+do you move one heavy stone?
+
+48
+00:02:48,572 --> 00:02:53,532
+It's how do you move one heavy stone
+again and again without ever stopping?
+
+49
+00:02:54,528 --> 00:02:56,428
+The answer comes in five pieces.
+
+50
+00:02:57,120 --> 00:02:58,660
+piece one, the sledge.
+
+51
+00:02:59,520 --> 00:03:01,740
+The Egyptians did know about the wheel.
+
+52
+00:03:01,740 --> 00:03:03,540
+Within a few generations of Hufu,
+
+53
+00:03:03,540 --> 00:03:06,620
+there aren't even shows
+a siege ladder on wheels.
+
+54
+00:03:06,620 --> 00:03:08,980
+But wheels sink into soft sand,
+
+55
+00:03:08,980 --> 00:03:11,980
+and wooden wheels crack
+under a load of several tons.
+
+56
+00:03:12,576 --> 00:03:14,476
+So instead they used sledges.
+
+57
+00:03:14,476 --> 00:03:17,356
+Flat wooden platforms on curved runners,
+
+58
+00:03:17,356 --> 00:03:22,272
+like a giant sled pulled by teams
+of haulers on thick ropes of plant fiber.
+
+59
+00:03:23,040 --> 00:03:26,940
+but a sledge on dry sand still digs in,
+which brings us to piece two.
+
+60
+00:03:27,552 --> 00:03:29,452
+Peace too, the man with the jar.
+
+61
+00:03:30,144 --> 00:03:34,764
+in a tomb at Daryl Berchard, belonging
+to a governor named Jihudi Ho-Tep.
+
+62
+00:03:34,764 --> 00:03:38,604
+There's a painting of a colossal
+statue being hauled on a sledge.
+
+63
+00:03:39,168 --> 00:03:41,068
+rows of men pull on the ropes.
+
+64
+00:03:41,760 --> 00:03:43,662
+And at the very front of the sledge,
+
+65
+00:03:43,715 --> 00:03:47,380
+one man is pouring liquid onto the sand,
+right in front of the runners.
+
+66
+00:03:48,288 --> 00:03:52,428
+For a long time, this was read as a
+ritual, a purification, a ceremony.
+
+67
+00:03:53,184 --> 00:03:54,724
+But what if it was engineering?
+
+68
+00:03:55,584 --> 00:03:57,484
+Peace 3, Wet Sand.
+
+69
+00:03:58,272 --> 00:04:00,712
+If you've ever built a sand castle,
+you already know this.
+
+70
+00:04:00,712 --> 00:04:02,400
+Dry sand collapses.
+
+71
+00:04:02,712 --> 00:04:04,412
+Damn sand holds its shape.
+
+72
+00:04:04,896 --> 00:04:08,396
+tiny bridges of water form between
+the grains and lock them together.
+
+73
+00:04:09,216 --> 00:04:13,436
+lock the grains together and the sand
+stops piling up in front of the sledge.
+
+74
+00:04:13,436 --> 00:04:17,436
+The runners glide over a firm surface
+instead of plowing through a soft one.
+
+75
+00:04:18,336 --> 00:04:20,636
+Piece 4. Let the river
+do the heavy lifting.
+
+76
+00:04:21,504 --> 00:04:24,764
+For long distances, the Egyptians
+barely dragged anything at all.
+
+77
+00:04:25,344 --> 00:04:27,537
+stone traveled by boat along the Nile,
+
+78
+00:04:27,594 --> 00:04:31,524
+and through canals dug to bring the water
+almost to the foot of the plateau.
+
+79
+00:04:32,160 --> 00:04:36,380
+They timed it with the annual flood,
+when the water rose closest to the site.
+
+80
+00:04:37,152 --> 00:04:40,332
+Boats for distance.
+Sledges for the last stretch.
+
+81
+00:04:41,088 --> 00:04:42,816
+people only pulled where they had to.
+
+82
+00:04:43,584 --> 00:04:45,164
+Peace 5, up the ramp.
+
+83
+00:04:46,080 --> 00:04:48,420
+Getting a block to the
+pyramid is one thing.
+
+84
+00:04:48,420 --> 00:04:50,592
+Getting it up the pyramid is another.
+
+85
+00:04:51,264 --> 00:04:54,644
+For that, the Egyptians
+built ramps out of mud brick,
+
+86
+00:04:54,644 --> 00:04:58,080
+rubble and limestone chips,
+and hauled the sledges up them.
+
+87
+00:04:58,656 --> 00:04:59,856
+That's the theory.
+
+88
+00:05:00,192 --> 00:05:02,492
+But how much of it can we actually prove?
+
+89
+00:05:03,456 --> 00:05:04,656
+Start with the wet sand.
+
+90
+00:05:04,956 --> 00:05:08,786
+In 2014, physicists at the University
+of Amsterdam tested it,
+
+91
+00:05:08,849 --> 00:05:11,836
+using a miniature sledge
+on trays of desert sand.
+
+92
+00:05:12,576 --> 00:05:14,476
+with the right amount of water.
+
+93
+00:05:14,476 --> 00:05:17,856
+The force needed to pull the
+sledge dropped by roughly half.
+
+94
+00:05:18,432 --> 00:05:20,892
+Half the force means half
+the people on the rope.
+
+95
+00:05:21,408 --> 00:05:23,868
+or the same crew moving twice as much.
+
+96
+00:05:24,480 --> 00:05:25,920
+But here's the catch.
+
+97
+00:05:25,920 --> 00:05:29,260
+Add too much water,
+and the sand turns to mud.
+
+98
+00:05:29,260 --> 00:05:30,912
+And the advantage disappears.
+
+99
+00:05:31,584 --> 00:05:34,524
+The man with the jar wasn't
+just splashing water around.
+
+100
+00:05:34,848 --> 00:05:36,288
+He had to get the amount right.
+
+101
+00:05:36,960 --> 00:05:38,160
+Next, the boats.
+
+102
+00:05:38,976 --> 00:05:42,356
+In 2013, that an ancient
+harbor on the Red Sea coast,
+
+103
+00:05:42,419 --> 00:05:46,956
+archaeologists found the oldest inscribed
+papyri ever discovered in Egypt.
+
+104
+00:05:47,808 --> 00:05:50,508
+Among them was a log book
+of an official named Merer.
+
+105
+00:05:51,072 --> 00:05:52,400
+It records day by day
+
+106
+00:05:52,463 --> 00:05:56,572
+how his team carried limestone
+from the quarries at Tura to Giza.
+
+107
+00:05:57,120 --> 00:05:59,660
+by boat during the reign of Kufu himself.
+
+108
+00:06:00,576 --> 00:06:04,076
+It's a work diary, written by someone
+who helped build the Great Pyramid.
+
+109
+00:06:04,896 --> 00:06:06,528
+but the evidence isn't perfect.
+
+110
+00:06:06,836 --> 00:06:08,448
+And this is where it gets complicated.
+
+111
+00:06:09,312 --> 00:06:11,212
+that tomb painting of
+the man with the jar.
+
+112
+00:06:12,000 --> 00:06:14,140
+It was made around 1900 BC.
+
+113
+00:06:14,688 --> 00:06:18,068
+That's roughly 650 years
+after the Great Pyramid.
+
+114
+00:06:18,720 --> 00:06:20,860
+We're assuming the technique
+is older than the picture.
+
+115
+00:06:21,696 --> 00:06:25,276
+The Amsterdam experiment used
+a model sledge in a laboratory.
+
+116
+00:06:25,276 --> 00:06:27,916
+Not a 50 ton granite
+beam in the open desert.
+
+117
+00:06:28,512 --> 00:06:33,052
+And the biggest question of all, the shape
+of the ramps, is still wide open.
+
+118
+00:06:34,368 --> 00:06:37,294
+A single straight ramp would
+have needed to be enormous,
+
+119
+00:06:37,347 --> 00:06:39,228
+nearly as big as the pyramid itself.
+
+120
+00:06:40,032 --> 00:06:42,092
+A zigzag ramp up one face?
+
+121
+00:06:42,720 --> 00:06:44,980
+A spiral wrap wrapping around the sides.
+
+122
+00:06:45,600 --> 00:06:47,500
+A ramp hidden inside the pyramid?
+
+123
+00:06:48,288 --> 00:06:52,508
+every one of these ideas has supporters
+and everyone has problems.
+
+124
+00:06:53,760 --> 00:06:59,040
+In 2018, archaeologists found a clue
+at an alabaster quarry called Hetnub.
+
+125
+00:06:59,616 --> 00:07:04,516
+A steep ramp flanked by two staircases,
+lined with holes for wooden posts.
+
+126
+00:07:05,184 --> 00:07:07,062
+The posts may have anchored ropes,
+
+127
+00:07:07,117 --> 00:07:11,164
+so the teams could haul blocks up
+a slope far steeper than anyone expected.
+
+128
+00:07:11,808 --> 00:07:13,708
+and it dates to the time of Kufu.
+
+129
+00:07:14,688 --> 00:07:17,299
+It doesn't tell us the shape
+of the ramps at Giza,
+
+130
+00:07:17,351 --> 00:07:20,588
+but it shows the Egyptians had
+tricks we're still discovering.
+
+131
+00:07:21,888 --> 00:07:23,788
+So what do we actually know?
+
+132
+00:07:24,672 --> 00:07:26,335
+We know the stone was quarried,
+
+133
+00:07:26,388 --> 00:07:30,572
+mostly on site, with the finer stone
+and granite brought in by boat and canal.
+
+134
+00:07:31,104 --> 00:07:32,304
+That's documented.
+
+135
+00:07:32,736 --> 00:07:35,956
+We know the Egyptians moved
+enormous loads on sledges,
+
+136
+00:07:35,956 --> 00:07:37,632
+with water poured in front of them.
+
+137
+00:07:37,976 --> 00:07:39,264
+That's documented, too.
+
+138
+00:07:39,840 --> 00:07:43,500
+We know that the right amount of water
+can roughly have the force needed.
+
+139
+00:07:43,500 --> 00:07:44,928
+That's shown by experiment.
+
+140
+00:07:45,696 --> 00:07:49,836
+and we know the builders were organized,
+fed and buried with honor.
+
+141
+00:07:50,496 --> 00:07:55,033
+Documented. What we don't know
+for sure is the exact ramp design,
+
+142
+00:07:55,090 --> 00:07:58,176
+or how the very highest
+blocks were set in place.
+
+143
+00:07:58,552 --> 00:08:00,392
+Those are still reconstructions.
+
+144
+00:08:01,344 --> 00:08:05,884
+So, how did the Egyptians move two
+and a half tons stones without wheels?
+
+145
+00:08:06,816 --> 00:08:08,316
+boats carried the most of the way.
+
+146
+00:08:09,024 --> 00:08:11,644
+Sledges on wet sand carried
+them across the ground.
+
+147
+00:08:12,288 --> 00:08:14,400
+ramps of some shape carried them up.
+
+148
+00:08:15,456 --> 00:08:19,356
+tens of thousands of organized,
+skilled people made it happen.
+
+149
+00:08:19,356 --> 00:08:20,556
+One block at a time.
+
+150
+00:08:21,504 --> 00:08:23,328
+No aliens, no miracle.
+
+151
+00:08:24,384 --> 00:08:25,584
+very good engineering.
+
+152
+00:08:26,208 --> 00:08:27,748
+and a man with a jar of water.
+
+153
+00:08:28,992 --> 00:08:31,612
+But moving the stones
+was only half the challenge.
+
+154
+00:08:32,448 --> 00:08:35,348
+The sides of the Great Pyramid
+line up with true North
+
+155
+00:08:35,348 --> 00:08:37,348
+to within a tiny fraction of a degree.
+
+156
+00:08:38,016 --> 00:08:39,916
+No compass, no satellites.
+
+157
+00:08:40,800 --> 00:08:42,000
+How did they do that?
+
+158
+00:08:42,720 --> 00:08:44,100
+That's the next investigation.

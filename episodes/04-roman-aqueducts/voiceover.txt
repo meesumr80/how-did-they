@@ -1,0 +1,105 @@
+Rome, around 100 AD. A city of perhaps a million people. Fountains on street corners. Public baths. Water flowing day and night.
+
+And not a single pump to push it there.
+
+Some of that water travelled more than ninety kilometres, through hills and valleys, to reach the city.
+
+So how did the Romans move water across an entire landscape, with no engines, no electricity, and, it seems, uphill?
+
+The picture most of us have of a Roman aqueduct is a giant bridge of arches, striding across the countryside. But that picture is misleading.
+
+Most of an aqueduct was a channel you'd never see, buried underground. And the big question, how they got water to go uphill, has a surprising answer.
+
+Mostly, they didn't. Except when they did.
+
+Rome's first aqueduct, the Aqua Appia, was built in 312 BC. Over the next five centuries, the city added ten more major aqueducts.
+
+By the end of the first century AD, the whole network was run by an official called the curator aquarum. The water commissioner. One of them, Sextus Julius Frontinus, wrote a detailed report on the system. Where each aqueduct came from. How much water it carried. And who was stealing it.
+
+And it wasn't just Rome. Across the empire, in France, Spain, Turkey and North Africa, cities built aqueducts of their own.
+
+Now, you might think the hardest part was the distance. It wasn't. The Romans were excellent at building long things. Their roads stretched across the whole empire.
+
+The real problem was the slope.
+
+Water only flows downhill. So the source had to be higher than the city, and the channel had to keep falling, all the way there, at just the right angle.
+
+Too steep, and the water rushes, wearing away the channel. Too shallow, and it slows down and drops its sediment. And if any stretch accidentally goes uphill, even slightly, the water backs up and overflows.
+
+Now imagine laying a channel fifty kilometres long, through hills and valleys, that drops by only two or three centimetres for every hundred metres. And getting it right, with no lasers, no GPS, and no modern maps.
+
+The answer comes in five pieces.
+
+Piece one: start high.
+
+Roman engineers chose sources in the hills. Springs, rivers and lakes, well above the city. Height was their only source of energy, and every metre of it had to last the whole journey.
+
+Piece two: survey everything.
+
+Surveyors used instruments like the groma, for laying out straight lines and right angles. And the chorobates, a long wooden table with a groove for water along the top. If the water sat evenly in the groove, the table was level. And once you know what's level, you can measure the fall.
+
+Along the whole route, they plotted a path that dropped gently and steadily, following the shape of the land.
+
+Piece three: go around, or go through.
+
+Wherever possible, the channel followed the hillsides, winding around valleys rather than crossing them. When a hill was in the way, they tunnelled straight through it.
+
+That's why so much of an aqueduct ran underground. It also kept the water cool, clean, and harder for an enemy to cut off.
+
+Piece four: build bridges, only when you must.
+
+When a valley was too wide to go around, they built the famous arches, carrying the channel across at exactly the right height.
+
+The Pont du Gard, in southern France, was part of the aqueduct that supplied the city of Nîmes. It stands nearly fifty metres high, and most of its huge stone blocks were laid without any mortar at all.
+
+Piece five: the siphon.
+
+And here's where water really does go uphill.
+
+For valleys too deep for a bridge, engineers built an inverted siphon. The water entered a sealed pipe, usually made of lead, ran down one side of the valley, across the bottom, and back up the other side.
+
+Because the pipe is sealed and full, the weight of the water coming down pushes it up the far side, almost to the height it started from. Never higher. But almost.
+
+So yes, Roman water did go uphill. Just never higher than where it began.
+
+That's the system. But how do we know it worked like this?
+
+First, the aqueducts themselves. Hundreds of kilometres of channels, tunnels and bridges still survive across the old empire, and they can be measured. The aqueduct of Nîmes runs about fifty kilometres, but drops only around twelve metres in total. That's an average of about twenty-five centimetres per kilometre.
+
+Second, the Romans wrote it down. Vitruvius described the chorobates, and how to build siphons. And Frontinus recorded the aqueducts of Rome in detail, including the crews of hundreds of workers who maintained them, and the illegal pipes that people secretly tapped into the system.
+
+Third, the siphons survive. Around Lyon, in France, the remains of several siphons can still be traced, including the stone tanks and bridges where the pipes once ran.
+
+And fourth, the end of the line. At Nîmes, the distribution tank, the castellum divisorium, still exists. A round stone basin, with holes in its walls, where the water was split into pipes leading to different parts of the city.
+
+But some of this is still argued about.
+
+We know what a chorobates was meant to do, from Vitruvius' description. But no complete one has ever been found. How accurate it really was, and how much surveyors relied on it, is debated.
+
+At Nîmes, the slope isn't even. Some stretches are much steeper than others, and in places the fall becomes incredibly shallow. Was that the plan? Or a surveying problem the builders had to work around? Historians still disagree.
+
+The numbers for how much water reached Rome vary enormously, too. Frontinus gave figures, but in a Roman unit that's hard to convert. Modern estimates range from a few hundred thousand, to around a million cubic metres of water a day.
+
+And yes, many Roman water pipes were made of lead. But Rome's hard water left mineral deposits inside the pipes, and because the water flowed constantly, it didn't sit in them for long. That likely reduced the risk, though it probably didn't remove it.
+
+So, what do we actually know?
+
+We know Roman aqueducts worked by gravity, on very gentle slopes, mostly underground. That's documented, and you can still measure it today.
+
+We know they used bridges for wide valleys, and siphons for the deepest ones. Documented.
+
+We know Rome employed permanent crews to maintain the system, and fought against water theft. Documented, by Frontinus himself.
+
+What's still a reconstruction is exactly how the surveyors achieved their accuracy, and how much water really flowed.
+
+So, how did Roman aqueducts get water to go uphill?
+
+Mostly, they didn't need to. They started high, surveyed obsessively, and let gravity do the work, along a slope so gentle you couldn't see it with your own eyes. And when a deep valley got in the way, they used sealed pipes to let the water climb back up the other side.
+
+No pumps. Just height, patience, and very careful measurement.
+
+But Rome had water to spare. Now imagine a city in the middle of a desert, where summer temperatures pass forty degrees, that still had ice. Not imported. Made right there.
+
+How did the Persians make ice in the desert?
+
+That's the next investigation.

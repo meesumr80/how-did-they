@@ -1,0 +1,117 @@
+Two thousand years ago, Roman builders poured concrete straight into the Mediterranean Sea.
+
+It has been soaked in salt water and battered by waves every day since. And it's still there.
+
+Modern concrete in the same water can start crumbling within decades.
+
+So what did the Romans know that we didn't?
+
+You've probably heard that Roman concrete was stronger than ours. It wasn't. In fact, it was much weaker.
+
+And you may have heard that the recipe was lost forever. That's not quite true either.
+
+The real secret is stranger. Part of it is a chemical reaction with the sea itself. And part of it looks, at first glance, like a mistake.
+
+Picture Rome at its height, in the first and second centuries AD. The empire is building on a scale the world has never seen. Harbours, bridges, bathhouses and domes.
+
+The material that made it possible was concrete. The Romans called it opus caementicium.
+
+Their most famous concrete building still stands in the middle of Rome. The Pantheon. Its dome is more than forty-three metres across, and it was finished around nineteen hundred years ago. It is still the largest dome ever built from concrete with no steel inside.
+
+And the Romans wrote about their methods. The architect Vitruvius described the ingredients. And the writer Pliny the Elder described something even stranger: concrete in the sea that, he said, became a single mass of stone, growing stronger every day.
+
+For centuries, that sounded like an exaggeration. It turns out he was right.
+
+Now, you might think the challenge is making concrete strong. It isn't. Modern concrete is already very strong.
+
+The real problem is time.
+
+Almost all modern concrete has steel bars running through it. That steel lets us build tall and thin. But when cracks let water in, the steel rusts. And rust takes up more space than steel, so it pushes the concrete apart from the inside, and the cracks grow.
+
+Many modern concrete structures are designed to last fifty to a hundred years. Some Roman harbour walls have lasted twenty times longer.
+
+And there's another problem. Making the cement for modern concrete is responsible for roughly eight percent of the world's carbon dioxide emissions. So a concrete that lasts longer isn't just a curiosity. It matters.
+
+The answer comes in five pieces.
+
+Piece one: the ingredients.
+
+Roman concrete started with lime, made by burning limestone in a kiln. To that, they added volcanic ash, and chunks of rock or rubble.
+
+Piece two: the right kind of ash.
+
+The best ash came from around the Bay of Naples, near a town called Pozzuoli. It was so important that we still name this kind of ash after the town. Pozzolana.
+
+When lime and volcanic ash meet water, they react, forming a natural cement that binds everything together. And unlike ordinary lime mortar, it can set even underwater.
+
+Piece three: the sea joins in.
+
+For harbours, Roman builders packed lime and volcanic ash into wooden frames sunk in the sea, then added chunks of volcanic rock. Seawater soaked straight through it.
+
+Normally, that would be a disaster. But here, the seawater slowly dissolved parts of the volcanic ash, and new minerals began to grow in the cracks and pores. Interlocking crystals that reinforced the concrete from the inside.
+
+The sea wasn't destroying the concrete. It was helping to build it.
+
+Piece four: the white lumps.
+
+Look closely at Roman concrete, and you'll see small white chunks of lime scattered through it. For a long time, these were assumed to be a sign of sloppy mixing.
+
+But the Romans may have been mixing their concrete hot, using quicklime, a very reactive form of lime that heats up when it meets water. Hot mixing leaves behind exactly these kinds of lumps.
+
+And those lumps turn out to be a store of spare ingredients. When a crack forms and water seeps in, it dissolves some of the lime. That lime then hardens again, as calcium carbonate, and fills the crack.
+
+The concrete repairs itself.
+
+Piece five: no steel.
+
+With no metal inside, there was nothing to rust. Roman builders made up for it with shape. Thick walls, arches and domes, that kept the concrete squeezed together, instead of pulled apart.
+
+In the Pantheon, they even changed the recipe as they went up, using lighter volcanic rock near the top of the dome to reduce its weight.
+
+That's the theory. But how much can we actually prove?
+
+Start with the sea. In 2017, a team led by the geologist Marie Jackson studied cores drilled out of ancient Roman harbour structures. Inside, they found a rare mineral called aluminous tobermorite, along with another called phillipsite, growing through the concrete.
+
+Aluminous tobermorite is difficult to make. In a laboratory, it usually needs high temperatures. Roman concrete was growing it slowly, at sea temperature, over centuries.
+
+Now, the white lumps. In 2023, researchers at MIT analysed samples of Roman concrete from an ancient city wall, and found evidence that the lime lumps had formed at high temperatures. Exactly what you'd expect from hot mixing.
+
+Then they tried it themselves. They made concrete with hot-mixed quicklime, cracked it, and ran water through the cracks.
+
+Within about two weeks, the cracks had sealed. The same test on concrete without the lime lumps didn't heal.
+
+But this isn't the whole story.
+
+Roman concrete is much weaker than modern concrete when it's squeezed. You couldn't build a modern skyscraper with it.
+
+It also gains strength slowly. Modern construction depends on concrete that sets fast and behaves predictably.
+
+The best recipes depended on particular volcanic ash, which isn't available everywhere.
+
+And we only see the Roman concrete that survived. Plenty of Roman buildings did crack and collapse. We don't see the failures. Only the winners.
+
+Finally, the self-healing test was done in a lab, on small modern samples. It's strong evidence for how the mechanism works. It isn't proof of exactly how every Roman builder mixed every batch.
+
+So, what do we actually know?
+
+We know the Romans mixed lime with volcanic ash, and wrote down the basic recipe. That's documented.
+
+We know their marine concrete grew new minerals from seawater. That's documented, from cores taken out of real Roman harbours.
+
+We know hot-mixed lime lumps can heal cracks. That's shown by experiment.
+
+What's still a reconstruction is exactly how each Roman workshop mixed and poured its concrete, and how much the builders understood about why it worked.
+
+So why does Roman concrete heal itself, when ours doesn't?
+
+Because Roman concrete kept changing. The volcanic ash kept reacting for centuries. Seawater grew new crystals inside it. And spare lime waited in tiny white lumps, ready to fill the cracks.
+
+Modern concrete is designed to be strong on day one. Roman concrete, perhaps partly by accident, was built to last.
+
+Today, engineers are borrowing those ideas, experimenting with volcanic ash and hot-mixed lime, to make concrete that lasts longer and produces less carbon dioxide.
+
+But concrete was only one of Rome's tricks. With it, they built aqueducts that carried water across hills and valleys to a city of a million people, without a single pump.
+
+So how did they get water to go uphill?
+
+That's the next investigation.
