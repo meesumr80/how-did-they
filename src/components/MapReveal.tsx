@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT } from "../theme";
 import { ease, pop } from "../lib/anim";
+import { Sfx } from "./sfx";
 
 export type MapMarker = {
   x: number;
@@ -34,6 +35,13 @@ export const MapReveal: React.FC<{
   const draw = ease(frame, 0, 40);
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Sfx name="whoosh-long" volume={0.3} />
+      {markers.map((m) => (
+        <Sfx key={`s${m.label}`} name="pop" at={m.delay} volume={0.4} />
+      ))}
+      {routes.map((r) => (
+        <Sfx key={`r${r.d}`} name="whoosh-long" at={r.delay} volume={0.3} />
+      ))}
       <AbsoluteFill
         style={{
           scale: String(zoom),

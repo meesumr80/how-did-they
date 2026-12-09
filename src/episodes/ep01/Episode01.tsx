@@ -59,6 +59,8 @@ import {
   WheelSink,
 } from "./scenes";
 import { ease } from "../../lib/anim";
+import { Sfx } from "../../components/sfx";
+import { Atmosphere, DesertBackdrop, SandGround, Shadow } from "../../components/scenery";
 
 const c = makeCueFrame(CUES, VIDEO.fps);
 /** Frames from cue `from` to cue `n` (for delays inside a beat). */
@@ -79,10 +81,15 @@ const PyramidRise: React.FC<{ markerAt: number; dur: number }> = ({ markerAt, du
   const m = ease(frame, markerAt, 20);
   return (
     <AbsoluteFill>
+      <DesertBackdrop horizon={830} pyramids={false} />
+      <Sfx name="wind" volume={0.3} />
+      <Sfx name="riser" at={Math.max(0, dur - 50)} volume={0.3} />
+      <Sfx name="tick" at={markerAt} volume={0.5} />
+      <Shadow x={540} y={838} w={900} opacity={0.3} />
       <div style={{ position: "absolute", left: 560, top: 830 - 496 }}>
         <Pyramid width={800} build={build} />
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 830, height: 300, background: C.sand }} />
+      <SandGround top={830} />
       <div style={{ position: "absolute", left: 1400, top: 334, height: 496, borderLeft: `5px dashed ${C.accent}`, opacity: m }} />
       <div style={{ position: "absolute", left: 1430, top: 520, opacity: m }}>
         <BigNumber to={146} dur={30} label="metres" color={C.accent} />
@@ -99,6 +106,7 @@ export const Episode01: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: C.paper, fontFamily: FONT.sans }}>
       <Paper />
       <Audio src={staticFile("ep01/voiceover.mp3")} />
+      <Sfx name="drone" volume={0.25} />
 
       {/* ───────────── COLD OPEN ───────────── */}
       <Scene name="Cold open" from={c(1)} to={c(7)}>
@@ -108,6 +116,8 @@ export const Episode01: React.FC = () => {
           </Center>
         </Beat>
         <Beat name="Heavier than a car" at={c(2)} until={c(3)}>
+          <Sfx name="thud" at={2} volume={0.6} />
+          <Sfx name="pop" at={14} volume={0.35} />
           <Row gap={120}>
             <div style={{ textAlign: "center" }}>
               <Block width={420} />
@@ -202,6 +212,8 @@ export const Episode01: React.FC = () => {
       {/* ───────────── THE REAL PROBLEM ───────────── */}
       <Scene name="Real problem" from={c(31)} to={c(49)}>
         <Beat name="Weight" at={c(31)} until={c(34)}>
+          <Sfx name="thud" at={4} volume={0.6} />
+          <Sfx name="pop" at={20} volume={0.4} />
           <Heading text="The weight?" />
           <Row gap={60} y={-20}>
             <div style={{ textAlign: "center" }}>
@@ -226,6 +238,8 @@ export const Episode01: React.FC = () => {
         </Beat>
         <Beat name="The clock" at={c(42)} until={c(47)}>
           <ClockBeat />
+          <Sfx name="clock" volume={0.35} />
+          <Sfx name="clock" at={180} volume={0.3} />
           <EvidenceBadge kind="calc" delay={d(45, 42)} />
         </Beat>
         <Beat name="Again and again" at={c(47)}>
@@ -435,6 +449,7 @@ export const Episode01: React.FC = () => {
         </Beat>
       </Scene>
 
+      <Atmosphere />
       <ChannelBug />
       <Captions cues={CUES} />
     </AbsoluteFill>
@@ -465,6 +480,13 @@ const GaugeBox: React.FC<{ v: number; drop?: number }> = ({ v, drop }) => {
   const value = drop !== undefined ? v - 0.5 * ease(frame, drop, 40) : v;
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", gap: 40 }}>
+      {drop !== undefined ? (
+        <>
+          <Sfx name="water" at={drop - 30} volume={0.35} />
+          <Sfx name="whoosh" at={drop} volume={0.35} />
+          <Sfx name="ding" at={drop + 40} volume={0.3} />
+        </>
+      ) : null}
       <Sledge width={360} />
       <ForceGauge value={value} label="pulling force" color={drop !== undefined ? C.experimental : C.accent} width={560} />
       {drop !== undefined ? (

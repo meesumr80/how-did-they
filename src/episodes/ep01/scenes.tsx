@@ -4,6 +4,8 @@ import { C, FONT } from "../../theme";
 import { ease, lin, pop } from "../../lib/anim";
 import { Boat, Compass, Person, Pyramid, Sledge, Statue, PouringJar, Wheel } from "../../components/art";
 import { EvidencePill } from "../../components/ui";
+import { Sfx } from "../../components/sfx";
+import { DesertBackdrop, DustPuffs, SandGround, Shadow } from "../../components/scenery";
 
 const GROUND = 780;
 
@@ -39,28 +41,43 @@ const Label: React.FC<{ x: number; y: number; text: string; delay?: number; size
 };
 
 /** Ground strip. `wet` tints it darker and firmer. */
-const Ground: React.FC<{ wet?: boolean; ice?: boolean }> = ({ wet, ice }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: 0,
-      right: 0,
-      top: GROUND,
-      height: 300,
-      background: ice ? "#CFE6F2" : wet ? "#BE9B5C" : C.sand,
-      borderTop: `5px solid ${ice ? C.nileLight : wet ? "#8C6B35" : C.sandDark}`,
-    }}
-  />
+const Ground: React.FC<{ wet?: boolean; ice?: boolean; backdrop?: boolean }> = ({ wet, ice, backdrop = true }) => (
+  <>
+    {backdrop && !ice ? <DesertBackdrop horizon={GROUND} /> : null}
+    {ice ? (
+      <>
+        <div style={{ position: "absolute", inset: 0, height: GROUND, background: "linear-gradient(180deg,#E8F1F5,#CFE0EA)" }} />
+        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+          <polygon points={`0,${GROUND} 260,${GROUND - 260} 520,${GROUND} `} fill="#DDEBF2" stroke={C.nileLight} strokeWidth={3} />
+          <polygon points={`1300,${GROUND} 1600,${GROUND - 320} 1920,${GROUND}`} fill="#DDEBF2" stroke={C.nileLight} strokeWidth={3} />
+        </svg>
+        <div style={{ position: "absolute", left: 0, right: 0, top: GROUND, bottom: 0, background: "#CFE6F2", borderTop: `5px solid ${C.nileLight}` }}>
+          <svg width={1920} height={300}>
+            {[120, 520, 900, 1340, 1700].map((x, i) => (
+              <line key={x} x1={x} y1={40 + i * 20} x2={x + 160} y2={60 + i * 20} stroke={C.white} strokeWidth={5} opacity={0.8} />
+            ))}
+          </svg>
+        </div>
+      </>
+    ) : (
+      <SandGround top={GROUND} color={wet ? "#BE9B5C" : C.sand} edge={wet ? "#8C6B35" : C.sandDark} wet={wet} />
+    )}
+  </>
 );
 
 /** Pullers + rope + sledge. `x` is the sledge's left edge. */
-const HaulTeam: React.FC<{ x: number; n?: number; sledgeW?: number; strain?: number }> = ({ x, n = 4, sledgeW = 340, strain = 0 }) => {
+const HaulTeam: React.FC<{ x: number; n?: number; sledgeW?: number; strain?: number; dust?: number }> = ({ x, n = 4, sledgeW = 340, strain = 0, dust = 0 }) => {
   const frame = useCurrentFrame();
   const sh = sledgeW * 0.5;
   const ropeY = GROUND - sh * 0.18;
   const PW = 84;
   return (
     <>
+      <Shadow x={x - 10} y={GROUND + 6} w={sledgeW + 20} opacity={0.3} />
+      {Array.from({ length: n }).map((_, i) => (
+        <Shadow key={`sh${i}`} x={x + sledgeW + 30 + i * 120} y={GROUND + 6} w={70} />
+      ))}
+      {dust > 0 ? <DustPuffs x={x + 20} y={GROUND - 10} intensity={dust} /> : null}
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         <line x1={x + sledgeW - 20} y1={ropeY} x2={x + sledgeW + 40 + 120 * (n - 1)} y2={GROUND - PW * 2 + PW * 0.9} stroke="#8A5A33" strokeWidth={5} />
       </svg>
@@ -76,7 +93,7 @@ const HaulTeam: React.FC<{ x: number; n?: number; sledgeW?: number; strain?: num
             top: GROUND - PW * 2 + 4 + Math.sin(frame / 4 + i) * 2 * strain,
           }}
         >
-          <Person width={PW} lean={14 + strain * 10} armOut />
+          <Person width={PW} lean={14 + strain * 10} armOut step={frame / (strain > 0.5 ? 7 : 4) + i * 1.3} />
         </div>
       ))}
     </>
@@ -95,7 +112,19 @@ export const Plough: React.FC<{ wet?: boolean; label: string }> = ({ wet, label 
   return (
     <AbsoluteFill>
       <Ground wet={wet} />
-      <HaulTeam x={x} strain={wet ? 0.3 : 1} />
+      <HaulTeam x={x} strain={wet ? 0.3 : 1} dust={wet ? 0 : 1} />
+      {wet ? (
+        <>
+          <Sfx name="whoosh-long" volume={0.35} />
+          <Sfx name="sand-drag" at={10} volume={0.15} />
+        </>
+      ) : (
+        <>
+          <Sfx name="sand-drag" volume={0.5} />
+          <Sfx name="sand-drag" at={110} volume={0.5} />
+          <Sfx name="sand-drag" at={220} volume={0.45} />
+        </>
+      )}
       {!wet ? (
         <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
           <path d={`M ${front - 10} ${GROUND + 4} Q ${front + heap * 0.5} ${GROUND - heap} ${front + heap * 1.3} ${GROUND + 4} Z`} fill={C.sandDark} stroke={C.ink} strokeWidth={2} />
@@ -115,6 +144,7 @@ export const IceSlide: React.FC = () => {
     <AbsoluteFill>
       <Ground ice />
       <HaulTeam x={x} n={2} strain={0} />
+      <Sfx name="whoosh-long" volume={0.45} />
       <Label x={960} y={240} text="ON ICE: A HANDFUL OF PEOPLE" color={C.nile} />
     </AbsoluteFill>
   );
@@ -127,6 +157,9 @@ export const WheelSink: React.FC<{ crackAt: number }> = ({ crackAt }) => {
   return (
     <AbsoluteFill>
       <Ground />
+      <Sfx name="sand-drag" at={crackAt - 60} volume={0.4} duration={60} />
+      <Sfx name="crack" at={crackAt} volume={0.7} />
+      <Shadow x={740} y={GROUND + 8} w={440} opacity={0.3} />
       <div style={{ position: "absolute", left: 760, top: GROUND - 400 + sink * 90 }}>
         <Wheel width={400} crack={crack} />
       </div>
@@ -144,6 +177,11 @@ export const SledgeDiagram: React.FC = () => {
   return (
     <AbsoluteFill>
       <Ground />
+      <Sfx name="thud" volume={0.5} />
+      <Sfx name="tick" at={30} volume={0.6} />
+      <Sfx name="tick" at={60} volume={0.6} />
+      <Sfx name="whoosh" at={100} volume={0.3} />
+      <Shadow x={580} y={GROUND + 8} w={760} opacity={0.3} />
       <div style={{ position: "absolute", left: 600, top: GROUND - 360, scale: String(Math.min(1, p)) }}>
         <Sledge width={720} />
       </div>
@@ -178,6 +216,9 @@ export const TombPainting: React.FC<{ pourAt: number }> = ({ pourAt }) => {
         }}
       />
       <div style={{ position: "absolute", left: 120, right: 120, top: 700, height: 190, background: "#D8B577" }} />
+      <Frieze />
+      <Sfx name="paper" volume={0.4} />
+      <Sfx name="water" at={pourAt} volume={0.6} />
       {/* Statue on sledge */}
       <div style={{ position: "absolute", left: 1180, top: 250 }}>
         <Statue width={260} />
@@ -213,11 +254,34 @@ export const TombPainting: React.FC<{ pourAt: number }> = ({ pourAt }) => {
   );
 };
 
+/** Decorative hieroglyph-style band along the top of the painting (invented glyphs). */
+const Frieze: React.FC = () => (
+  <svg width={1680} height={60} style={{ position: "absolute", left: 120, top: 180 }}>
+    <rect x={0} y={0} width={1680} height={60} fill="#C99A55" />
+    {Array.from({ length: 28 }).map((_, i) => {
+      const x = 30 + i * 60;
+      const k = i % 5;
+      return (
+        <g key={i} stroke="#6E4524" strokeWidth={4} fill="none" strokeLinecap="round">
+          {k === 0 ? <circle cx={x} cy={30} r={12} /> : null}
+          {k === 1 ? <path d={`M ${x - 14} 44 L ${x} 16 L ${x + 14} 44 Z`} /> : null}
+          {k === 2 ? <path d={`M ${x - 14} 30 q 7 -12 14 0 q 7 12 14 0`} /> : null}
+          {k === 3 ? <path d={`M ${x} 14 L ${x} 46 M ${x - 10} 24 L ${x + 10} 24`} /> : null}
+          {k === 4 ? <rect x={x - 12} y={18} width={24} height={24} rx={4} /> : null}
+        </g>
+      );
+    })}
+  </svg>
+);
+
 export const RitualOrEngineering: React.FC<{ flipAt: number }> = ({ flipAt }) => {
   const frame = useCurrentFrame();
   const f = ease(frame, flipAt, 15);
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingBottom: 140 }}>
+      <Sfx name="whoosh" volume={0.3} />
+      <Sfx name="strike" at={flipAt} volume={0.5} />
+      <Sfx name="thud" at={flipAt + 4} volume={0.45} />
       <div style={{ fontFamily: FONT.serif, fontWeight: 800, fontSize: 130, color: C.inkSoft, opacity: 1 - f * 0.7, textDecoration: f > 0.5 ? "line-through" : "none" }}>
         A ritual?
       </div>
@@ -248,6 +312,8 @@ export const Grains: React.FC<{ wet?: boolean }> = ({ wet }) => {
       });
     }
   return (
+    <>
+    {wet ? <Sfx name="water" at={10} volume={0.35} /> : <Sfx name="sand-drag" at={20} volume={0.35} duration={60} />}
     <svg width={760} height={560} style={{ position: "absolute", left: "50%", top: 60, translate: "-50% 0" }}>
       {wet
         ? pts.map((p) =>
@@ -259,9 +325,13 @@ export const Grains: React.FC<{ wet?: boolean }> = ({ wet }) => {
           )
         : null}
       {pts.map((p) => (
-        <circle key={`${p.i}-${p.j}`} cx={p.x} cy={p.y} r={r} fill={C.sand} stroke={C.sandDark} strokeWidth={4} />
+        <g key={`${p.i}-${p.j}`}>
+          <circle cx={p.x} cy={p.y} r={r} fill={C.sand} stroke={C.sandDark} strokeWidth={4} />
+          <circle cx={p.x - 9} cy={p.y - 10} r={8} fill={C.white} opacity={0.45} />
+        </g>
       ))}
     </svg>
+    </>
   );
 };
 
@@ -270,7 +340,9 @@ export const RiverRun: React.FC = () => {
   const t = lin(frame, 0, 280);
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 600, height: 480, background: C.nileLight }} />
+      <DesertBackdrop horizon={600} pyramids={false} />
+      <Sfx name="river" volume={0.5} duration={280} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 600, height: 480, background: `linear-gradient(180deg, ${C.nileLight}, ${C.nile})` }} />
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         {[0, 1, 2, 3].map((k) => (
           <path key={k} d={`M ${((frame * 2 + k * 480) % 2400) - 400} ${700 + k * 60} q 40 -14 80 0`} stroke={C.white} strokeWidth={5} fill="none" opacity={0.7} />
@@ -279,6 +351,13 @@ export const RiverRun: React.FC = () => {
       <div style={{ position: "absolute", left: interpolate(t, [0, 1], [-200, 1300]), top: 470 + Math.sin(frame / 10) * 6 }}>
         <Boat width={360} />
       </div>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+        {[0, 1, 2].map((k) => {
+          const bx = interpolate(t, [0, 1], [-200, 1300]);
+          const w = ((frame + k * 12) % 36) / 36;
+          return <path key={`wk${k}`} d={`M ${bx - 20 - w * 120} ${640 + k * 6} q 30 -8 60 0`} stroke={C.white} strokeWidth={4} fill="none" opacity={(1 - w) * 0.8} />;
+        })}
+      </svg>
       <div style={{ position: "absolute", right: 80, top: 300 }}>
         <Pyramid width={420} />
       </div>
@@ -298,11 +377,18 @@ export const RampSlope: React.FC = () => {
   return (
     <AbsoluteFill>
       <Ground />
+      <Sfx name="sand-drag" at={10} volume={0.4} />
+      <Sfx name="sand-drag" at={120} volume={0.35} />
       <div style={{ position: "absolute", left: 900, top: GROUND - 620 }}>
         <Pyramid width={1000} build={0.5} />
       </div>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         <polygon points={`${a.x},${a.y} ${b.x},${b.y} ${b.x + 60},${b.y} ${b.x + 60},${GROUND}`} fill="#A98458" stroke={C.ink} strokeWidth={3} />
+        {Array.from({ length: 9 }).map((_, i) => {
+          const tx = a.x + (b.x - a.x) * ((i + 1) / 10);
+          const ty = a.y + (b.y - a.y) * ((i + 1) / 10);
+          return <line key={i} x1={tx} y1={ty + 6} x2={tx} y2={GROUND} stroke={C.ink} strokeOpacity={0.18} strokeWidth={3} />;
+        })}
       </svg>
       <div style={{ position: "absolute", left: sx, top: sy - 120, rotate: `${angle}deg`, transformOrigin: "0px 120px" }}>
         <Sledge width={240} />
@@ -318,6 +404,9 @@ export const WaterCurve: React.FC<{ muddyAt: number }> = ({ muddyAt }) => {
   const mud = ease(frame, muddyAt, 30);
   return (
     <AbsoluteFill>
+      <Sfx name="whoosh-long" volume={0.3} />
+      <Sfx name="ding" at={40} volume={0.25} />
+      <Sfx name="whoosh" at={muddyAt} volume={0.3} />
       <svg width={1920} height={1080}>
         <line x1={300} y1={760} x2={1620} y2={760} stroke={C.ink} strokeWidth={5} />
         <line x1={300} y1={760} x2={300} y2={200} stroke={C.ink} strokeWidth={5} />
@@ -381,6 +470,9 @@ export const RampTheories: React.FC<{ delays: [number, number, number, number] }
   ];
   return (
     <AbsoluteFill style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 70, paddingBottom: 160 }}>
+      {delays.map((dl) => (
+        <Sfx key={`s${dl}`} name="pop" at={dl} volume={0.4} />
+      ))}
       {shapes.map((s, i) => {
         const p = pop(frame, fps, delays[i]);
         return (
@@ -407,6 +499,11 @@ export const HatnubRamp: React.FC<{ ropeAt: number }> = ({ ropeAt }) => {
   const steps = 14;
   return (
     <AbsoluteFill>
+      <Sfx name="wind" volume={0.35} />
+      {Array.from({ length: 6 }).map((_, i) => (
+        <Sfx key={i} name="tick" at={40 + i * 6} volume={0.5} />
+      ))}
+      <Sfx name="sand-drag" at={ropeAt} volume={0.4} />
       <svg width={1920} height={1080}>
         <rect x={1260} y={300} width={660} height={800} fill={C.stoneDark} />
         <polygon points={`${a.x},${a.y} ${b.x},${b.y} ${b.x},${a.y}`} fill="#A98458" stroke={C.ink} strokeWidth={4} />
@@ -449,6 +546,10 @@ export const Recap: React.FC<{ items: { kind: "documented" | "experimental" | "r
   const cols: ("documented" | "experimental" | "reconstruction")[] = ["documented", "experimental", "reconstruction"];
   return (
     <AbsoluteFill style={{ flexDirection: "row", gap: 40, padding: "130px 90px 190px" }}>
+      <Sfx name="whoosh-long" volume={0.3} />
+      {items.map((it) => (
+        <Sfx key={`s${it.text}`} name="pop" at={it.delay} volume={0.4} />
+      ))}
       {cols.map((k, ci) => (
         <div key={k} style={{ flex: 1, background: C.white, borderRadius: 24, padding: 32, boxShadow: "0 18px 40px rgba(42,33,26,0.15)", opacity: ease(frame, ci * 6, 15) }}>
           <EvidencePill kind={k} scale={0.95} />
@@ -490,6 +591,11 @@ export const NextNorth: React.FC<{ textAt: number; cardAt: number }> = ({ textAt
   const S = 380;
   return (
     <AbsoluteFill>
+      <Sfx name="clock" volume={0.2} duration={textAt} />
+      <Sfx name="riser" at={textAt - 10} volume={0.35} />
+      <Sfx name="ding" at={textAt + 45} volume={0.3} />
+      <Sfx name="riser" at={cardAt - 48} volume={0.4} />
+      <Sfx name="thud" at={cardAt} volume={0.6} />
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         <g transform={`translate(1240 470) rotate(${(1 - align) * 9})`}>
           <rect x={-S / 2} y={-S / 2} width={S} height={S} fill={C.stone} stroke={C.ink} strokeWidth={4} />

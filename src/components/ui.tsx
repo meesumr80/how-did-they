@@ -8,6 +8,7 @@ import {
 import { C, FONT } from "../theme";
 import { ease, lin, pop } from "../lib/anim";
 import type { Cue } from "../lib/timeline";
+import { Sfx } from "./sfx";
 
 /* ------------------------------------------------------------------ */
 /* Background                                                          */
@@ -131,9 +132,12 @@ export const EvidenceBadge: React.FC<{ kind: EvidenceKind; delay?: number }> = (
   const { fps } = useVideoConfig();
   const p = pop(frame, fps, delay);
   return (
-    <div style={{ position: "absolute", top: 36, right: 56, scale: String(p), opacity: Math.min(1, p) }}>
-      <EvidencePill kind={kind} />
-    </div>
+    <>
+      <div style={{ position: "absolute", top: 36, right: 56, scale: String(p), opacity: Math.min(1, p) }}>
+        <EvidencePill kind={kind} />
+      </div>
+      <Sfx name="stamp" at={delay} volume={0.45} />
+    </>
   );
 };
 
@@ -175,6 +179,8 @@ export const SourceCard: React.FC<{
   const p = pop(frame, fps, 0, 18);
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+      <Sfx name="paper" volume={0.6} />
+      <Sfx name="stamp" at={6} volume={0.35} />
       <div
         style={{
           width: 1180,
@@ -238,6 +244,7 @@ export const QuestionCard: React.FC<{ text: string; sub?: string; size?: number 
   const p = pop(frame, fps, 0, 16);
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "0 160px 120px" }}>
+      <Sfx name="whoosh" volume={0.35} />
       <div
         style={{
           fontFamily: FONT.serif,
@@ -283,6 +290,8 @@ export const BigNumber: React.FC<{
   const v = to * ease(frame, 0, dur);
   return (
     <div style={{ textAlign: "center" }}>
+      <Sfx name="counter" volume={0.35} duration={dur} />
+      <Sfx name="ding" at={Math.round(dur * 0.6)} volume={0.22} />
       <div style={{ fontFamily: FONT.serif, fontWeight: 800, fontSize: 170, color, lineHeight: 1 }}>
         {v.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
         {suffix}
@@ -302,6 +311,9 @@ export const ChapterTitle: React.FC<{ n: number; title: string }> = ({ n, title 
   const dock = ease(frame, 50, 25);
   return (
     <AbsoluteFill>
+      <Sfx name="whoosh-long" volume={0.4} />
+      <Sfx name="thud" at={4} volume={0.55} />
+      <Sfx name="whoosh" at={50} volume={0.18} />
       <div
         style={{
           position: "absolute",
@@ -360,6 +372,9 @@ export const IconCard: React.FC<{
   const p = pop(frame, fps, delay, 14);
   const x = crossed ? ease(frame, delay + crossDelay, 12) : 0;
   return (
+    <>
+    <Sfx name="pop" at={delay} volume={0.4} />
+    {crossed ? <Sfx name="strike" at={delay + crossDelay} volume={0.5} /> : null}
     <div
       style={{
         width,
@@ -389,6 +404,7 @@ export const IconCard: React.FC<{
         </svg>
       ) : null}
     </div>
+    </>
   );
 };
 
@@ -461,6 +477,8 @@ export const SplitCompare: React.FC<{
   );
   return (
     <AbsoluteFill style={{ flexDirection: "row", paddingBottom: 140 }}>
+      <Sfx name="whoosh" volume={0.3} />
+      {rightDelay > 0 ? <Sfx name="whoosh" at={rightDelay} volume={0.25} /> : null}
       <Panel side={left} o={wipe} />
       <div style={{ width: 4, background: C.ink, opacity: 0.25, marginTop: 200, scale: `1 ${wipe}`, transformOrigin: "top" }} />
       <Panel side={right} o={rp} />
@@ -505,6 +523,11 @@ export const TimelineBar: React.FC<{
   const fmt = (yr: number) => (yr < 0 ? `${-yr} BC` : `AD ${yr}`);
   return (
     <AbsoluteFill>
+      <Sfx name="whoosh-long" volume={0.3} />
+      {events.map((e) => (
+        <Sfx key={`s${e.label}`} name="pop" at={e.delay} volume={0.4} />
+      ))}
+      {gap ? <Sfx name="riser" at={gap.delay - 20} volume={0.35} /> : null}
       <svg width={1920} height={1080}>
         <line x1={x0} y1={y} x2={x0 + (x1 - x0) * draw} y2={y} stroke={C.ink} strokeWidth={6} strokeLinecap="round" />
         {gap ? (

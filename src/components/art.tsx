@@ -61,22 +61,30 @@ export const Car: React.FC<SvgProps> = ({ width = 260, style }) => (
  * `lean` in degrees; `armOut` reaches back (to the left) holding a hauling rope; the figure faces right.
  * `color` overrides the skin tone (e.g. for the tomb-painting style).
  */
-export const Person: React.FC<SvgProps & { lean?: number; color?: string; armOut?: boolean; flip?: boolean }> = ({
+export const Person: React.FC<SvgProps & { lean?: number; color?: string; armOut?: boolean; flip?: boolean; step?: number }> = ({
   width = 60,
   lean = 0,
   color = "#B5713F",
   armOut,
   flip,
+  step,
   style,
 }) => {
   const skin = color;
   const line = C.ink;
+  const swing = step === undefined ? 0 : Math.sin(step) * 16;
   return (
     <svg width={width} height={width * 2} viewBox="0 0 30 60" style={{ overflow: "visible", ...style }}>
       <g transform={`${flip ? "translate(30 0) scale(-1 1) " : ""}rotate(${lean} 15 58)`}>
         {/* legs */}
-        <path d="M 12 40 L 10 57 M 18 40 L 21 57" stroke={skin} strokeWidth={4.2} strokeLinecap="round" />
-        <path d="M 7 58 L 12 58 M 19 58 L 24 58" stroke={line} strokeWidth={2} strokeLinecap="round" />
+        <g transform={`rotate(${swing} 13 40)`}>
+          <path d="M 12 40 L 11 57" stroke={skin} strokeWidth={4.2} strokeLinecap="round" />
+          <path d="M 9 58 L 14 58" stroke={line} strokeWidth={2} strokeLinecap="round" />
+        </g>
+        <g transform={`rotate(${-swing} 17 40)`}>
+          <path d="M 18 40 L 20 57" stroke={skin} strokeWidth={4.2} strokeLinecap="round" opacity={0.9} />
+          <path d="M 18 58 L 23 58" stroke={line} strokeWidth={2} strokeLinecap="round" />
+        </g>
         {/* back arm */}
         {armOut ? (
           <path d="M 17 19 L 10 25 L 2 26" stroke={skin} strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.85} />
