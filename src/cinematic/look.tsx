@@ -6,7 +6,7 @@ import { FONT } from "../theme";
 /* Colour grades                                                       */
 /* ------------------------------------------------------------------ */
 
-export type GradeName = "golden" | "dusk" | "day" | "sea" | "lab" | "night" | "fresco";
+export type GradeName = "golden" | "dusk" | "day" | "sea" | "lab" | "night" | "fresco" | "gaslight" | "candle" | "winter" | "ether" | "edo";
 
 type Grade = {
   /** Soft-light wash: highlights tint (top) → shadows tint (bottom). */
@@ -33,6 +33,16 @@ export const GRADES: Record<GradeName, Grade> = {
   night: { top: "#7FA6D8", bottom: "#141B36", wash: 0.4, filter: "saturate(0.9) contrast(1.08) brightness(0.92)", vignette: 0.6, rim: "#BFD6FF" },
   // Ancient sources: aged, sepia, low saturation.
   fresco: { top: "#F3D9A4", bottom: "#5A3B22", wash: 0.36, filter: "saturate(0.75) sepia(0.18) contrast(1.04)", vignette: 0.55, rim: "#FFE6BE" },
+  // 1840s London operating theatre: skylight + gas, amber highlights, plum-black shadows.
+  gaslight: { top: "#FFC27A", bottom: "#2A1A2E", wash: 0.36, filter: "saturate(0.9) contrast(1.08)", vignette: 0.62, rim: "#FFD9A0" },
+  // Regency interiors lit by candles.
+  candle: { top: "#FFB060", bottom: "#2A1610", wash: 0.42, filter: "saturate(0.92) sepia(0.1) contrast(1.06)", vignette: 0.66, rim: "#FFCF8A" },
+  // Napoleonic winter campaign: bleached, cold blue.
+  winter: { top: "#E6F0FF", bottom: "#26364F", wash: 0.32, filter: "saturate(0.7) contrast(1.05)", vignette: 0.5, rim: "#F2F8FF" },
+  // Boston 1846: clean daylight from the dome's skylight.
+  ether: { top: "#FFF6DE", bottom: "#30485A", wash: 0.26, filter: "saturate(0.92) contrast(1.05)", vignette: 0.45, rim: "#FFFBEA" },
+  // Edo Japan: paper-screen light, muted greens.
+  edo: { top: "#F6E0B0", bottom: "#33463A", wash: 0.3, filter: "saturate(0.85) contrast(1.04)", vignette: 0.48, rim: "#FFF0CC" },
 };
 
 const GradeCtx = createContext<GradeName>("golden");
@@ -42,6 +52,7 @@ export const useGrade = () => GRADES[useContext(GradeCtx)];
 export const Graded: React.FC<{ grade: GradeName; children: React.ReactNode; grain?: boolean }> = ({ grade, children, grain = true }) => {
   const g = GRADES[grade];
   const frame = useCurrentFrame();
+  const grainId = `cine-grain-${React.useId().replace(/:/g, "")}`;
   return (
     <GradeCtx.Provider value={grade}>
       <AbsoluteFill style={{ filter: g.filter, overflow: "hidden" }}>
@@ -63,11 +74,11 @@ export const Graded: React.FC<{ grade: GradeName; children: React.ReactNode; gra
         {grain ? (
           <AbsoluteFill style={{ opacity: 0.07, mixBlendMode: "overlay", pointerEvents: "none" }}>
             <svg width={1920} height={1080} style={{ translate: `${(frame * 37) % 7}px ${(frame * 53) % 5}px` }}>
-              <filter id="cine-grain">
+              <filter id={grainId}>
                 <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={3} />
                 <feColorMatrix type="saturate" values="0" />
               </filter>
-              <rect width={1930} height={1090} filter="url(#cine-grain)" />
+              <rect width={1930} height={1090} filter={`url(#${grainId})`} />
             </svg>
           </AbsoluteFill>
         ) : null}
@@ -168,10 +179,11 @@ export const Haze: React.FC<{ top: number; height?: number; color?: string; opac
 /** Light rays from a point (e.g. the sun), slowly breathing. */
 export const GodRays: React.FC<{ x: number; y: number; color?: string; opacity?: number }> = ({ x, y, color = "#FFE6B0", opacity = 0.18 }) => {
   const frame = useCurrentFrame();
+  const rayId = `ray-fade-${React.useId().replace(/:/g, "")}`;
   return (
     <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, mixBlendMode: "screen", pointerEvents: "none" }}>
       <defs>
-        <radialGradient id="ray-fade" cx={x} cy={y} r={1400} gradientUnits="userSpaceOnUse">
+        <radialGradient id={rayId} cx={x} cy={y} r={1400} gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor={color} stopOpacity={1} />
           <stop offset="1" stopColor={color} stopOpacity={0} />
         </radialGradient>
@@ -181,7 +193,7 @@ export const GodRays: React.FC<{ x: number; y: number; color?: string; opacity?:
         const w = 0.05 + (i % 3) * 0.02;
         const p1 = [x + Math.cos(a - w) * 2200, y + Math.sin(a - w) * 2200];
         const p2 = [x + Math.cos(a + w) * 2200, y + Math.sin(a + w) * 2200];
-        return <polygon key={i} points={`${x},${y} ${p1.join(",")} ${p2.join(",")}`} fill="url(#ray-fade)" opacity={opacity * (0.6 + 0.4 * Math.sin(frame / 40 + i * 2))} />;
+        return <polygon key={i} points={`${x},${y} ${p1.join(",")} ${p2.join(",")}`} fill={`url(#${rayId})`} opacity={opacity * (0.6 + 0.4 * Math.sin(frame / 40 + i * 2))} />;
       })}
     </svg>
   );

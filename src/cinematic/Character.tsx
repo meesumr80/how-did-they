@@ -10,11 +10,14 @@ import { useGrade } from "./look";
  * Drawn in a 100 × 200 box, feet at y = 200, facing right. `facing={-1}` mirrors.
  */
 
-export type Costume = "worker" | "architect" | "scholar" | "sailor" | "scientist" | "engineer" | "citizen";
-export type Expression = "neutral" | "happy" | "surprised" | "worried" | "thinking" | "proud";
-export type Pose = "stand" | "walk" | "point" | "carry" | "pour" | "shovel" | "hold" | "think" | "push" | "cheer";
+export type Costume =
+  | "worker" | "architect" | "scholar" | "sailor" | "scientist" | "engineer" | "citizen"
+  // 17th–19th century cast (Episode 3)
+  | "surgeon" | "student" | "gent" | "patient" | "lady" | "physician" | "soldier" | "monk" | "dentist";
+export type Expression = "neutral" | "happy" | "surprised" | "worried" | "thinking" | "proud" | "asleep";
+export type Pose = "stand" | "walk" | "point" | "carry" | "pour" | "shovel" | "hold" | "think" | "push" | "cheer" | "write" | "restrain";
 export type Hair = "short" | "curly" | "bald" | "long" | "bun" | "grey";
-export type Prop = "none" | "scroll" | "basket" | "amphora" | "shovel" | "clipboard" | "core" | "beaker" | "tablet";
+export type Prop = "none" | "scroll" | "basket" | "amphora" | "shovel" | "clipboard" | "core" | "beaker" | "tablet" | "flask" | "quill" | "watch" | "sponge" | "bottle" | "bag";
 
 const INK = "#2A1C14";
 
@@ -27,7 +30,13 @@ type Look = {
   legs: string;
   shoes: string;
   hair: string;
-  hat?: "pileus" | "hardhat" | "none";
+  hat?: "pileus" | "hardhat" | "tophat" | "bicorne" | "cap" | "none";
+  /** Long skirt / robe covering the legs. */
+  dress?: string;
+  /** Shirt front + cravat (V at the neck). */
+  vest?: string;
+  /** Hair colour override (e.g. a powdered wig). */
+  wig?: string;
 };
 
 const COSTUMES: Record<Costume, Omit<Look, "skin" | "hair">> = {
@@ -38,6 +47,22 @@ const COSTUMES: Record<Costume, Omit<Look, "skin" | "hair">> = {
   citizen: { tunic: "#B9683F", tunicShade: "#8E4B2C", trim: "#E8D7B0", legs: "#C9925F", shoes: "#5A3A22" },
   scientist: { tunic: "#F4F6F8", tunicShade: "#CBD3DB", trim: "#3E6E9E", sleeve: "#F4F6F8", legs: "#2F3A4C", shoes: "#1E2230" },
   engineer: { tunic: "#F08A24", tunicShade: "#C46A12", trim: "#F5F0A0", sleeve: "#5E6A78", legs: "#3A4656", shoes: "#22262E", hat: "hardhat" },
+  // London/Boston 1840s: black frock coat, white shirt front and cravat.
+  surgeon: { tunic: "#2E2A33", tunicShade: "#1D1A22", sleeve: "#2E2A33", vest: "#F2EEE4", legs: "#3A3540", shoes: "#141216" },
+  dentist: { tunic: "#4A3A2E", tunicShade: "#33281F", sleeve: "#4A3A2E", vest: "#EDE4D0", legs: "#2E2A28", shoes: "#141216" },
+  // Medical students in the gallery: brown and grey tailcoats.
+  student: { tunic: "#5A4632", tunicShade: "#3E3022", sleeve: "#5A4632", vest: "#E8E1D0", legs: "#4A4038", shoes: "#1A1612" },
+  // Restoration London, 1650s: crimson coat, lace collar.
+  gent: { tunic: "#7A2E2E", tunicShade: "#5A2020", trim: "#E8D7B0", sleeve: "#7A2E2E", vest: "#F4EEDC", legs: "#3A2A22", shoes: "#1A1210" },
+  patient: { tunic: "#EDE8DC", tunicShade: "#C8C0AE", sleeve: "#EDE8DC", legs: "#8C7E6C", shoes: "#3A2A1E" },
+  // Regency, 1811: high-waisted muslin gown with a ribbon under the bust.
+  lady: { tunic: "#EADFCB", tunicShade: "#CDBFA6", trim: "#5E7EA4", legs: "#EADFCB", shoes: "#5E7EA4", dress: "#EADFCB" },
+  // Edo Japan, 1804: dark kimono and hakama.
+  physician: { tunic: "#3E4A5A", tunicShade: "#2C3542", trim: "#C9B98E", sleeve: "#3E4A5A", legs: "#4A4436", shoes: "#C9B98E", dress: "#4A4436" },
+  // Napoleonic French infantry, 1807: blue coat, white cross-belts, bicorne.
+  soldier: { tunic: "#2C3F7A", tunicShade: "#1F2E5C", trim: "#F2EEE4", sleeve: "#2C3F7A", legs: "#EDE8DC", shoes: "#141216", hat: "bicorne" },
+  // Medieval physician: plain wool robe and cap.
+  monk: { tunic: "#6A5A44", tunicShade: "#4E4232", trim: "#3A2E22", sleeve: "#6A5A44", legs: "#6A5A44", shoes: "#3A2A1E", dress: "#6A5A44", hat: "cap" },
 };
 
 type Arm = { a: number; b: number }; // shoulder angle, elbow bend (deg; 90 = down, 0 = forward)
@@ -62,6 +87,8 @@ const POSES: Record<Pose, (t: number) => { front: Arm; back: Arm; legs: [number,
   think: () => ({ front: { a: 60, b: -150 }, back: { a: 80, b: -100 }, legs: [4, -4], lean: -2 }),
   push: () => ({ front: { a: 10, b: -10 }, back: { a: 16, b: -14 }, legs: [26, -18], lean: 18 }),
   cheer: (t) => ({ front: { a: -60 + Math.sin(t / 3) * 8, b: -10 }, back: { a: -120, b: 10 }, legs: [6, -6], lean: 0 }),
+  write: (t) => ({ front: { a: 40 + Math.sin(t / 3) * 3, b: -40 }, back: { a: 50, b: -50 }, legs: [4, -4], lean: 8 }),
+  restrain: (t) => ({ front: { a: 30 + Math.sin(t / 5) * 4, b: 10 }, back: { a: 36 + Math.sin(t / 5) * 4, b: 6 }, legs: [20, -14], lean: 14 }),
 };
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -119,6 +146,36 @@ const PropArt: React.FC<{ prop: Prop; x: number; y: number; t: number; c: (s: st
           <rect x={x - 8} y={y - 2} width={16} height={11} fill={c("#6FB3D6")} />
         </g>
       );
+    case "flask":
+      return (
+        <g>
+          <circle cx={x + 4} cy={y - 4} r={20} fill="#F7FFF0" opacity={0.25 + 0.15 * Math.sin(t / 8)} />
+          <circle cx={x + 4} cy={y - 2} r={13} fill={c("#DFF4F0")} stroke={c(INK)} strokeWidth={sw} opacity={0.95} />
+          <rect x={x + 1} y={y - 24} width={6} height={12} fill={c("#DFF4F0")} stroke={c(INK)} strokeWidth={sw * 0.8} />
+          <path d={`M ${x - 6} ${y + 2} Q ${x + 4} ${y - 6} ${x + 14} ${y + 2}`} fill="none" stroke={c("#BFE8DD")} strokeWidth={sw} />
+        </g>
+      );
+    case "quill":
+      return <path d={`M ${x} ${y} L ${x + 26} ${y - 40} Q ${x + 34} ${y - 30} ${x + 6} ${y - 4} Z`} fill={c("#F4F0E6")} stroke={c(INK)} strokeWidth={sw * 0.8} />;
+    case "watch":
+      return (
+        <g>
+          <circle cx={x + 6} cy={y} r={11} fill={c("#E8C46A")} stroke={c(INK)} strokeWidth={sw} />
+          <circle cx={x + 6} cy={y} r={7} fill={c("#FFF8E6")} />
+          <line x1={x + 6} y1={y} x2={x + 6 + 5 * Math.sin(t / 5)} y2={y - 5 * Math.cos(t / 5)} stroke={c(INK)} strokeWidth={1.6} />
+        </g>
+      );
+    case "sponge":
+      return <ellipse cx={x + 8} cy={y - 2} rx={13} ry={9} fill={c("#C9A85E")} stroke={c(INK)} strokeWidth={sw} />;
+    case "bottle":
+      return (
+        <g>
+          <path d={`M ${x} ${y - 20} L ${x + 6} ${y - 20} L ${x + 6} ${y - 12} Q ${x + 14} ${y - 8} ${x + 13} ${y + 12} L ${x - 7} ${y + 12} Q ${x - 8} ${y - 8} ${x} ${y - 12} Z`} fill={c("#7A4A22")} stroke={c(INK)} strokeWidth={sw} />
+          <rect x={x - 4} y={y - 2} width={14} height={8} fill={c("#F2E6C8")} />
+        </g>
+      );
+    case "bag":
+      return <path d={`M ${x - 14} ${y} L ${x + 18} ${y} L ${x + 20} ${y + 24} L ${x - 16} ${y + 24} Z`} fill={c("#3A2618")} stroke={c(INK)} strokeWidth={sw} />;
     case "tablet":
       return <rect x={x - 4} y={y - 16} width={20} height={28} rx={3} fill={c("#30343C")} stroke={c(INK)} strokeWidth={sw} />;
     default:
@@ -166,6 +223,7 @@ const Figure: React.FC<{
     worried: [4, -3],
     thinking: [-5, 2],
     proud: [-2, 0],
+    asleep: [2, 2],
   }[expression];
 
   return (
@@ -187,6 +245,22 @@ const Figure: React.FC<{
         strokeLinejoin="round"
       />
       <path d={`M 32 ${146 + bob} Q 50 ${152 + bob} 68 ${146 + bob} L 66 ${136 + bob} Q 50 ${141 + bob} 34 ${136 + bob} Z`} fill={c(look.tunicShade)} />
+      {look.dress ? (
+        <path
+          d={`M 36 ${108 + bob} L 64 ${108 + bob} Q 72 ${150 + bob} 76 ${196} Q 50 ${202} 24 ${196} Q 28 ${150 + bob} 36 ${108 + bob} Z`}
+          fill={c(look.dress)}
+          stroke={c(INK)}
+          strokeWidth={sw}
+          strokeLinejoin="round"
+        />
+      ) : null}
+      {look.dress ? <path d={`M 52 ${112 + bob} Q 58 ${160 + bob} 60 ${196}`} fill="none" stroke={c("#000")} strokeOpacity={0.12} strokeWidth={3} /> : null}
+      {look.vest ? (
+        <>
+          <path d={`M 42 ${81 + bob} L 50 ${112 + bob} L 58 ${81 + bob} Z`} fill={c(look.vest)} stroke={c(INK)} strokeWidth={sw * 0.7} />
+          <path d={`M 45 ${84 + bob} L 55 ${84 + bob} L 50 ${92 + bob} Z`} fill={c(look.vest === "#F2EEE4" ? "#FFFFFF" : look.vest)} stroke={c(INK)} strokeWidth={sw * 0.5} />
+        </>
+      ) : null}
       {look.trim && (look.sleeve === undefined ? (
         <>
           <line x1={46} y1={80 + bob} x2={44} y2={146 + bob} stroke={c(look.trim)} strokeWidth={3} opacity={0.9} />
@@ -215,6 +289,20 @@ const Figure: React.FC<{
         {hair === "long" || hair === "bun" ? <path d={`M 20.5 ${hy} Q 20 ${hy - 32} 50 ${hy - 31} Q 80 ${hy - 31} 79.5 ${hy - 2} Q 66 ${hy - 22} 46 ${hy - 20} Q 30 ${hy - 16} 26 ${hy + 4} Z`} fill={c("#3B2416")} stroke={c(INK)} strokeWidth={sw} /> : null}
         {hair === "bun" ? <circle cx={26} cy={hy - 22} r={9} fill={c("#3B2416")} stroke={c(INK)} strokeWidth={sw} /> : null}
         {look.hat === "pileus" ? <path d={`M 22 ${hy - 10} Q 30 ${hy - 46} 56 ${hy - 40} Q 76 ${hy - 34} 78 ${hy - 12} Z`} fill={c("#7A4B2A")} stroke={c(INK)} strokeWidth={sw} /> : null}
+        {look.hat === "tophat" ? (
+          <>
+            <rect x={28} y={hy - 74} width={44} height={50} rx={3} fill={c("#18151C")} stroke={c(INK)} strokeWidth={sw} />
+            <rect x={18} y={hy - 30} width={64} height={7} rx={3} fill={c("#18151C")} stroke={c(INK)} strokeWidth={sw * 0.8} />
+            <rect x={28} y={hy - 40} width={44} height={6} fill={c("#3A3340")} />
+          </>
+        ) : null}
+        {look.hat === "bicorne" ? (
+          <>
+            <path d={`M 12 ${hy - 18} Q 50 ${hy - 64} 88 ${hy - 18} Q 50 ${hy - 30} 12 ${hy - 18} Z`} fill={c("#15151A")} stroke={c(INK)} strokeWidth={sw} />
+            <circle cx={58} cy={hy - 34} r={5} fill={c("#C8302C")} />
+          </>
+        ) : null}
+        {look.hat === "cap" ? <path d={`M 21 ${hy - 6} Q 22 ${hy - 36} 50 ${hy - 36} Q 78 ${hy - 36} 79 ${hy - 6} Q 50 ${hy - 16} 21 ${hy - 6} Z`} fill={c("#3A2E22")} stroke={c(INK)} strokeWidth={sw} /> : null}
         {look.hat === "hardhat" ? (
           <>
             <path d={`M 21 ${hy - 8} Q 22 ${hy - 40} 50 ${hy - 40} Q 78 ${hy - 40} 79 ${hy - 8} Z`} fill={c("#F2C230")} stroke={c(INK)} strokeWidth={sw} />
@@ -224,9 +312,18 @@ const Figure: React.FC<{
         {/* face (skipped for silhouettes) */}
         {mono ? null : (
           <g>
-            <ellipse cx={58} cy={hy - 1} rx={4.6} ry={eyeRy} fill="#FFFFFF" stroke={INK} strokeWidth={1.4} />
-            <ellipse cx={72} cy={hy - 1} rx={4.2} ry={eyeRy * 0.95} fill="#FFFFFF" stroke={INK} strokeWidth={1.4} />
-            {!blink ? (
+            {expression === "asleep" ? (
+              <>
+                <path d={`M 53 ${hy} Q 58 ${hy + 4} 63 ${hy}`} fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+                <path d={`M 67 ${hy} Q 72 ${hy + 4} 77 ${hy}`} fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+              </>
+            ) : (
+              <>
+                <ellipse cx={58} cy={hy - 1} rx={4.6} ry={eyeRy} fill="#FFFFFF" stroke={INK} strokeWidth={1.4} />
+                <ellipse cx={72} cy={hy - 1} rx={4.2} ry={eyeRy * 0.95} fill="#FFFFFF" stroke={INK} strokeWidth={1.4} />
+              </>
+            )}
+            {!blink && expression !== "asleep" ? (
               <>
                 <circle cx={59.5} cy={hy} r={2.7} fill={INK} />
                 <circle cx={73.2} cy={hy} r={2.5} fill={INK} />
@@ -311,7 +408,7 @@ export const Character: React.FC<{
   const look: Look = {
     ...COSTUMES[costume],
     skin: skin ?? SKINS[seed % SKINS.length],
-    hair: HAIRS[seed % HAIRS.length],
+    hair: COSTUMES[costume].wig ?? HAIRS[seed % HAIRS.length],
   };
   const s = height / 200;
   const w = 100 * s;

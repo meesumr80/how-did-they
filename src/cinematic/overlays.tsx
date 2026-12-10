@@ -397,7 +397,9 @@ export const CineBug: React.FC = () => (
 export const CineRecap: React.FC<{ items: { kind: "documented" | "experimental" | "reconstruction"; text: string; delay: number }[] }> = ({ items }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const cols: ("documented" | "experimental" | "reconstruction")[] = ["documented", "experimental", "reconstruction"];
+  const all: ("documented" | "experimental" | "reconstruction")[] = ["documented", "experimental", "reconstruction"];
+  // Only show columns that have something in them.
+  const cols = all.filter((k) => items.some((it) => it.kind === k));
   return (
     <AbsoluteFill style={{ flexDirection: "row", gap: 36, padding: `${BAR + 110}px 90px ${BAR + 150}px` }}>
       <Sfx name="whoosh-long" volume={0.3} />
