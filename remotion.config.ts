@@ -11,3 +11,5 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+// 3D sets (@remotion/three) need WebGL; GitHub runners have no GPU, so use SwiftShader via ANGLE.
+Config.setChromiumOpenGlRenderer("swangle");

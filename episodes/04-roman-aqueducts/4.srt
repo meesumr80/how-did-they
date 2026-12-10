@@ -1,0 +1,614 @@
+1
+00:00:00,192 --> 00:00:03,692
+The river, more than 90 kilometers long,
+flowing into a city.
+
+2
+00:00:04,416 --> 00:00:10,316
+not a long valley, over stone arches under
+solid hills across empty countryside.
+
+3
+00:00:11,328 --> 00:00:13,868
+Rome, around 100 AD.
+
+4
+00:00:13,868 --> 00:00:15,228
+Perhaps a million people.
+
+5
+00:00:15,840 --> 00:00:20,380
+Fountains on street corners,
+public baths, water running day and night.
+
+6
+00:00:21,312 --> 00:00:22,560
+and not a single pump.
+
+7
+00:00:23,424 --> 00:00:26,804
+So how did the Romans move water
+across an entire landscape?
+
+8
+00:00:26,804 --> 00:00:29,004
+And it seems make it flow uphill.
+
+9
+00:00:29,952 --> 00:00:33,692
+Most of us picture a Roman aqueduct
+as a giant bridge of arches,
+
+10
+00:00:33,692 --> 00:00:35,692
+but that picture is misleading.
+
+11
+00:00:35,692 --> 00:00:38,172
+Most of an aqueduck was a
+channel you'd never see.
+
+12
+00:00:39,072 --> 00:00:41,664
+and the uphill question
+has a strange answer.
+
+13
+00:00:42,144 --> 00:00:45,124
+mostly they didn't, except in one place.
+
+14
+00:00:45,124 --> 00:00:48,784
+And we can still trace it today
+in the hills around Leone in France.
+
+15
+00:00:49,344 --> 00:00:50,320
+We'll get there.
+
+16
+00:00:50,400 --> 00:00:53,820
+But first, the whole system depended
+on something you could fit on a table.
+
+17
+00:00:54,432 --> 00:00:56,332
+a thin line of still water.
+
+18
+00:00:57,024 --> 00:01:00,864
+Rome's first aqueduct,
+the aquaopia, was built in 312 BC.
+
+19
+00:01:01,344 --> 00:01:03,884
+Over the next five centuries,
+the city added 10 more.
+
+20
+00:01:04,704 --> 00:01:06,684
+By the end of the first century AD,
+
+21
+00:01:06,684 --> 00:01:08,444
+the network had its own boss,
+
+22
+00:01:08,444 --> 00:01:11,324
+the curator Aquorum,
+the water commissioner.
+
+23
+00:01:12,096 --> 00:01:14,256
+One of them, Sexist Julius Frontiness,
+
+24
+00:01:14,256 --> 00:01:15,756
+wrote a report on the whole system.
+
+25
+00:01:16,416 --> 00:01:20,796
+where each aqueduct began, how much water
+it carried, and who was stealing it.
+
+26
+00:01:21,504 --> 00:01:25,244
+because people were secret pipes
+tapped into the public supply.
+
+27
+00:01:26,304 --> 00:01:28,684
+Now you might think the hardest
+part was the distance.
+
+28
+00:01:28,684 --> 00:01:29,684
+It wasn't.
+
+29
+00:01:29,684 --> 00:01:32,444
+The Romans were brilliant
+at building long things.
+
+30
+00:01:32,444 --> 00:01:34,204
+The roads crossed the whole empire.
+
+31
+00:01:34,944 --> 00:01:36,672
+The real enemy was the slope.
+
+32
+00:01:37,440 --> 00:01:38,793
+water only flows downhill.
+
+33
+00:01:38,845 --> 00:01:42,300
+So the channel has to keep
+falling all the way to the city.
+
+34
+00:01:43,200 --> 00:01:45,400
+to steep and the water
+tears the channel apart.
+
+35
+00:01:46,080 --> 00:01:48,380
+to shallow when it
+slows and drops its mud.
+
+36
+00:01:49,152 --> 00:01:50,959
+And if any stretch goes uphill,
+
+37
+00:01:51,017 --> 00:01:53,932
+even slightly,
+the water backs up and spills over.
+
+38
+00:01:55,008 --> 00:01:59,148
+Now imagine you're the engineer.
+Your spring is 50 kilometers away,
+
+39
+00:01:59,148 --> 00:02:03,628
+and your channel can only drop about 2
+or 3 centimeters for every 100 meters.
+
+40
+00:02:04,512 --> 00:02:08,252
+That's a drop, the thickness
+of your thumb across a football field.
+
+41
+00:02:08,928 --> 00:02:10,128
+50 kilometers of it.
+
+42
+00:02:10,656 --> 00:02:14,036
+with no lasers, no GPS,
+and no modern maps.
+
+43
+00:02:14,036 --> 00:02:15,076
+What would you do?
+
+44
+00:02:15,076 --> 00:02:18,816
+Build higher, dig deeper,
+or find a way to make water climb.
+
+45
+00:02:19,392 --> 00:02:22,652
+The Romans did all three,
+but only one was their everyday trick.
+
+46
+00:02:23,424 --> 00:02:25,152
+Discover one. Start high.
+
+47
+00:02:26,112 --> 00:02:30,332
+Engineers chose springs, rivers and lakes
+high in the hills, well above the city.
+
+48
+00:02:30,332 --> 00:02:34,012
+Height was their only fuel. Every meter
+of it had to last the whole journey.
+
+49
+00:02:35,040 --> 00:02:37,660
+but hide his useless if he can't
+measure how fast you're spending it.
+
+50
+00:02:38,496 --> 00:02:40,704
+Discovery 2, the level made of water.
+
+51
+00:02:41,568 --> 00:02:44,248
+Roman surveyors used a tool
+called the carabétis,
+
+52
+00:02:44,248 --> 00:02:47,228
+a long wooden table with a
+groove cut along the top.
+
+53
+00:02:47,228 --> 00:02:48,248
+Pour in water.
+
+54
+00:02:48,328 --> 00:02:51,168
+If the water sits evenly in the groove,
+the table is level.
+
+55
+00:02:51,936 --> 00:02:55,836
+That thin line of still water was their
+reference for the whole landscape.
+
+56
+00:02:55,836 --> 00:02:58,836
+Once you know it's level, you can
+measure the fall one step at a time.
+
+57
+00:03:00,000 --> 00:03:01,900
+by knowing the slope
+doesn't remove the hills.
+
+58
+00:03:02,688 --> 00:03:04,988
+Discovery 3. Go around or go through.
+
+59
+00:03:06,144 --> 00:03:07,684
+The channel followed the hillsides,
+
+60
+00:03:07,684 --> 00:03:09,696
+winding around valleys
+instead of crossing them.
+
+61
+00:03:10,084 --> 00:03:11,424
+And when a hill stood in the way,
+
+62
+00:03:11,424 --> 00:03:12,624
+they tunneled straight through.
+
+63
+00:03:13,056 --> 00:03:14,956
+That's why you never
+see most of an aquaduct.
+
+64
+00:03:14,956 --> 00:03:18,816
+It's underground, cooler, cleaner,
+and much harder for an enemy to cut.
+
+65
+00:03:19,872 --> 00:03:22,052
+So far, everything flows gently downhill.
+
+66
+00:03:22,052 --> 00:03:23,252
+The plan works.
+
+67
+00:03:23,520 --> 00:03:24,864
+until the land drops away.
+
+68
+00:03:25,536 --> 00:03:27,836
+Some valleys were too wide to go around.
+
+69
+00:03:27,836 --> 00:03:31,076
+The D2 would cost kilometers,
+and every kilometer costs height.
+
+70
+00:03:31,680 --> 00:03:34,220
+So they built bridges,
+only where they had to.
+
+71
+00:03:34,848 --> 00:03:36,688
+Upon DuGard, in southern France,
+
+72
+00:03:36,688 --> 00:03:39,448
+carried the water of the city
+of Niem across a river valley.
+
+73
+00:03:39,448 --> 00:03:41,280
+It stands nearly 50 meters high,
+
+74
+00:03:41,608 --> 00:03:43,608
+and most of its huge stone
+blocks are held together
+
+75
+00:03:43,608 --> 00:03:45,788
+by nothing but their own weight,
+no mortar.
+
+76
+00:03:46,848 --> 00:03:49,152
+But how do we know any of this
+worked the way we think?
+
+77
+00:03:49,824 --> 00:03:51,024
+start with the stone itself.
+
+78
+00:03:51,552 --> 00:03:54,024
+At NEM, the aqueduct
+runs about 50 kilometers
+
+79
+00:03:54,079 --> 00:03:56,332
+and drops only around 12 meters in total.
+
+80
+00:03:56,332 --> 00:03:59,932
+That's measured, not guessed,
+about 25 centimeters per kilometer.
+
+81
+00:04:00,768 --> 00:04:01,936
+than the paperwork.
+
+82
+00:04:02,016 --> 00:04:03,916
+Atrovius described the car of atis.
+
+83
+00:04:03,916 --> 00:04:08,076
+Frontinus listed Rome's aqueducts,
+the crews of hundreds who maintained them.
+
+84
+00:04:08,832 --> 00:04:10,752
+and the illegal pipes they kept finding.
+
+85
+00:04:11,328 --> 00:04:16,268
+And at the very end of the line, in Niem,
+the distribution tank still survives.
+
+86
+00:04:16,268 --> 00:04:18,612
+Around Stone Basin
+with holes in its walls,
+
+87
+00:04:18,667 --> 00:04:22,428
+where the water was split into pipes
+for different parts of the city.
+
+88
+00:04:23,136 --> 00:04:24,400
+but there's a problem.
+
+89
+00:04:24,480 --> 00:04:25,552
+big one.
+
+90
+00:04:25,632 --> 00:04:28,312
+No complete corroborities
+has ever been found.
+
+91
+00:04:28,312 --> 00:04:29,672
+We only have the description.
+
+92
+00:04:30,240 --> 00:04:31,660
+how accurate was it really?
+
+93
+00:04:32,352 --> 00:04:34,732
+And at neem, the slope isn't even.
+
+94
+00:04:34,732 --> 00:04:36,332
+Some stretches are steep.
+
+95
+00:04:36,332 --> 00:04:39,072
+In others, the fall becomes
+almost impossibly shallow.
+
+96
+00:04:39,744 --> 00:04:40,603
+Was that the plan
+
+97
+00:04:40,654 --> 00:04:44,832
+or a serving mistake the builders
+had to fix historians still argue?
+
+98
+00:04:45,600 --> 00:04:48,288
+Here's the thing,
+it didn't need to be perfect.
+
+99
+00:04:48,768 --> 00:04:51,868
+As long as no stretch went uphill,
+the water kept moving.
+
+100
+00:04:52,512 --> 00:04:54,412
+and it did for centuries.
+
+101
+00:04:55,104 --> 00:04:57,004
+which brings us back
+to that one exception.
+
+102
+00:04:57,696 --> 00:05:00,476
+Some valleys were too
+deep even for a bridge.
+
+103
+00:05:00,476 --> 00:05:03,264
+And here, Roman water
+really did go up hill.
+
+104
+00:05:03,840 --> 00:05:06,048
+The engineers built an inverted siphon.
+
+105
+00:05:06,380 --> 00:05:09,300
+The water poured into a sealed pipe,
+usually lead,
+
+106
+00:05:09,300 --> 00:05:12,300
+ran down one side of the
+valley across the bottom
+
+107
+00:05:12,300 --> 00:05:13,824
+and back up the other side.
+
+108
+00:05:14,400 --> 00:05:16,429
+because the pipe is sealed and full,
+
+109
+00:05:16,485 --> 00:05:19,980
+the weight of the water coming
+down pushes it up the far side.
+
+110
+00:05:20,352 --> 00:05:21,980
+Almost to the height it started from.
+
+111
+00:05:21,980 --> 00:05:23,980
+Never higher, but almost.
+
+112
+00:05:24,672 --> 00:05:28,572
+Around Leone, the remains of several
+of these siphons can still be traced.
+
+113
+00:05:28,572 --> 00:05:31,612
+The stone tanks, where the water
+entered and left the pipes,
+
+114
+00:05:31,612 --> 00:05:34,368
+the low bridges that carried
+them across the valley floor.
+
+115
+00:05:35,040 --> 00:05:37,100
+So yes, Roman water climbed.
+
+116
+00:05:37,728 --> 00:05:39,552
+just never higher than where it began.
+
+117
+00:05:40,320 --> 00:05:41,488
+and the lead.
+
+118
+00:05:41,568 --> 00:05:44,579
+Rome's hard water coated the inside
+of the pipes with minerals,
+
+119
+00:05:44,627 --> 00:05:46,348
+and the water never stopped flowing.
+
+120
+00:05:47,328 --> 00:05:48,768
+probably reduce the risk.
+
+121
+00:05:49,248 --> 00:05:50,688
+It probably didn't remove it.
+
+122
+00:05:51,264 --> 00:05:53,964
+So how did Roman aqueducts
+get water to go uphill?
+
+123
+00:05:54,720 --> 00:05:55,920
+Mostly they didn't need to.
+
+124
+00:05:56,544 --> 00:05:57,784
+They started high.
+
+125
+00:05:57,784 --> 00:06:00,984
+They measured the land with
+a thin line of still water.
+
+126
+00:06:01,632 --> 00:06:03,168
+and they let gravity do the work.
+
+127
+00:06:03,492 --> 00:06:07,252
+On a slope as gentle as your
+thumb across a football field.
+
+128
+00:06:07,252 --> 00:06:08,932
+And when a valley was too deep,
+
+129
+00:06:08,932 --> 00:06:11,616
+a sealed pipe let the water climb back up.
+
+130
+00:06:12,096 --> 00:06:16,716
+No pumps, just height, patience,
+and very careful measurement.
+
+131
+00:06:17,664 --> 00:06:20,604
+Rome's water kept a million people alive.
+
+132
+00:06:20,604 --> 00:06:22,684
+But if one of them needed an operation,
+
+133
+00:06:22,737 --> 00:06:25,244
+there was no reliable
+way to put them to sleep.
+
+134
+00:06:26,112 --> 00:06:29,760
+For the next 17th centuries,
+surgeons worked against the clock.
+
+135
+00:06:30,432 --> 00:06:32,732
+How did surgery work before anesthesia?
+
+136
+00:06:33,312 --> 00:06:34,700
+That's the next investigation.
